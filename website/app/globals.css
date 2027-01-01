@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+/* Tall enough for the pictures on Home to stay in place while the text scrolls. */
+@custom-variant tall (@media (height >= 45rem));
+
+/* Design tokens. The names and values follow ../DESIGN.md. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-ink: #161313;
+
+  --color-brand-0: #f0fcf2;
+  --color-brand-1: #c3e5c9;
+  --color-brand-2: #90cf9d;
+  --color-brand-3: #5bb873;
+  --color-brand-4: #2f9d53;
+  --color-brand-5: #15803d;
+  --color-brand-6: #01672d;
+  --color-brand-7: #004f20;
+  --color-brand-8: #003814;
+  --color-brand-9: #002209;
+  --color-brand-wash: #f6fdf8;
+
+  --color-warm-0: #fff7f1;
+  --color-warm-1: #fce2cf;
+  --color-warm-2: #fbccab;
+  --color-warm-4: #f59f5d;
+  --color-warm-5: #ec8a35;
+  --color-warm-6: #c2690a;
+  --color-warm-8: #673400;
+  --color-warm-9: #3e1c00;
+
+  --color-grey-0: #fafafa;
+  --color-grey-1: #f5f5f5;
+  --color-grey-2: #e8e8e8;
+  --color-grey-3: #d4d4d4;
+  --color-grey-4: #aeaeae;
+  --color-grey-5: #868686;
+  --color-grey-6: #636363;
+  --color-grey-7: #454545;
+  --color-grey-8: #292929;
+  --color-grey-9: #0f0f0f;
+
+  --color-blue-1: #a9c6f5;
+  --color-blue-5: #2563c9;
+  --color-yellow-1: #fbe08a;
+  --color-yellow-5: #f5c533;
+
+  /* Outfit has no naira sign, so ₦ comes from the small naira font. */
+  --font-sans: var(--font-outfit), var(--font-naira), Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-outfit), Arial, sans-serif;
+
+  --text-*: initial;
+  --text-hero: 3.75rem;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero-sm: 2.25rem;
+  --text-hero-sm--line-height: 1;
+  --text-hero-sm--letter-spacing: -0.04em;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.5rem;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 3.25rem;
+  --text-h3: 2.5rem;
+  --text-h3--line-height: 3rem;
+  --text-h4: 2.25rem;
+  --text-h4--line-height: 2.75rem;
+  --text-h5: 2rem;
+  --text-h5--line-height: 2.5rem;
+  --text-s1: 1.75rem;
+  --text-s1--line-height: 2.25rem;
+  --text-s2: 1.5rem;
+  --text-s2--line-height: 2rem;
+  --text-b1: 1.25rem;
+  --text-b1--line-height: 1.75rem;
+  --text-b2: 1rem;
+  --text-b2--line-height: 1.5rem;
+  --text-b3: 0.875rem;
+  --text-b3--line-height: 1.25rem;
+  --text-cap: 0.75rem;
+  --text-cap--line-height: 1rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-grey-7);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-5);
+    outline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background: var(--color-brand-1);
+    color: var(--color-brand-9);
+  }
+}
+
+/* Page width: 1248px of content, 96px at the sides on a 1440px screen. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 6rem;
+  }
+}
+
+/* A photo or texture that fills its box. */
+@utility cover {
+  background-position: center;
+  background-size: cover;
+}
+
+/* Tax GO Suite: the size and place of the pinned picture on a desktop. */
+@media (width >= 64rem) {
+  .suite {
+    --stage-w: calc((100vw - 5rem) * 0.51);
+    --stage-h: calc(var(--stage-w) * 493 / 585);
+    /* In the middle of the space under the title, which ends at 180px. Never so
+       low that the picture would stop before the title does. */
+    --stage-top: clamp(196px, calc(50vh + 90px - var(--stage-h) / 2), 336px);
+    --pin: calc(var(--stage-top) + var(--stage-h));
+  }
+}
+
+/*
+ * "Made for how you work" on a desktop. In a tall window it is pinned in the
+ * middle, below the header, for half a screen of scrolling per row. In a shorter
+ * window the rows close up so the whole section always fits.
+ */
+@media (width >= 64rem) {
+  .audiences {
+    --audience-h: 41.5rem;
+    --audience-row: calc((var(--audience-h) - 14.5rem) / 6);
+  }
+}
+
+@media (width >= 64rem) and (height >= 45rem) {
+  .audiences {
+    --audience-h: min(41.5rem, 100vh - 6.75rem);
+    --audience-top: calc((100vh + 3.75rem - var(--audience-h)) / 2);
+
+    height: calc(var(--audience-h) + 300vh);
+  }
+}
+
+/*
+ * "Five ways to get a better answer" on a desktop, pinned in the same way. The
+ * space between the rows and inside the card closes up in a shorter window.
+ */
+@media (width >= 64rem) {
+  .tips {
+    --tips-row: 1.5rem;
+    --tips-gap: 5.75rem;
+  }
+}
+
+@media (width >= 64rem) and (height >= 45rem) {
+  .tips {
+    --tips-h: min(49.375rem, 100vh - 6.75rem);
+    --tips-top: calc((100vh + 3.75rem - var(--tips-h)) / 2);
+    --tips-row: clamp(1rem, 7vh - 2.15rem, 1.5rem);
+    --tips-gap: clamp(2rem, 32vh - 12.4rem, 5.75rem);
+
+    height: calc(var(--tips-h) + 250vh);
+  }
+}
+
+@media (width >= 80rem) {
+  .suite {
+    --stage-w: min(585px, calc((100vw - 12rem) * 0.51));
+  }
+}
+
+/*
+ * Pictures that act out what they show (`scene.tsx`). Their parts play once, in
+ * short steps, and end in the finished drawing.
+ */
+.scene-part:is([data-move="leave"], [data-move="typing"], [data-move="dot"], [data-move="halo"]) {
+  opacity: 0;
+}
+
+.scene-part[data-move="type"] {
+  clip-path: inset(0);
+}
+
+.scene-part[data-move="grow-right"] {
+  transform-origin: left;
+}
+
+.scene-part[data-move="grow-up"] {
+  transform-origin: bottom;
+}
+
+.scene-part[data-move="grow-down"] {
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene] .scene-part[data-move] {
+    animation: var(--duration, 450ms) var(--ease, var(--ease-out-soft)) var(--delay, 0ms) both;
+  }
+
+  /* Not in view yet: every part holds its first position. */
+  [data-scene="waiting"] .scene-part[data-move] {
+    animation-play-state: paused;
+  }
+
+  [data-scene] .scene-part[data-move="arrive"] {
+    animation-name: scene-arrive;
+  }
+
+  [data-scene] .scene-part[data-move="leave"] {
+    animation-name: scene-leave;
+  }
+
+  [data-scene] .scene-part[data-move="grow-right"] {
+    animation-name: scene-grow-right;
+  }
+
+  [data-scene] .scene-part:is([data-move="grow-up"], [data-move="grow-down"]) {
+    animation-name: scene-grow-up;
+  }
+
+  [data-scene] .scene-part[data-move="press"] {
+    animation-name: scene-press;
+  }
+
+  [data-scene] .scene-part[data-move="print"] {
+    animation-name: scene-print;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-scene] .scene-part[data-move="draw"] {
+    stroke-dasharray: 1 1;
+    animation-name: scene-draw;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-scene] .scene-part[data-move="type"] {
+    animation-name: scene-type;
+  }
+
+  [data-scene] .scene-part[data-move="caret"] {
+    animation:
+      scene-arrive var(--duration) var(--ease) var(--delay) both,
+      scene-blink 1s steps(1) calc(var(--delay) + var(--duration)) 5;
+  }
+
+  [data-scene] .scene-part[data-move="typing"] {
+    animation-name: scene-typing;
+  }
+
+  [data-scene] .scene-part[data-move="dot"] {
+    animation-name: scene-dot;
+    animation-timing-function: ease-in-out;
+  }
+
+  [data-scene] .scene-part[data-move="halo"] {
+    animation-name: scene-halo;
+    animation-iteration-count: 3;
+    animation-fill-mode: none;
+  }
+}
+
+@keyframes scene-arrive {
+  from {
+    opacity: var(--from-opacity, 0);
+    translate: var(--from, 0 0);
+    rotate: var(--from-rotate, 0deg);
+    scale: var(--from-scale, 1);
+  }
+}
+
+@keyframes scene-leave {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-grow-right {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes scene-grow-up {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes scene-press {
+  40% {
+    scale: 0.94;
+  }
+}
+
+/* The paper comes down out of a slot at its top edge. */
+@keyframes scene-print {
+  from {
+    translate: 0 -75%;
+    clip-path: inset(75% -2px -2px);
+  }
+
+  to {
+    translate: 0 0;
+    clip-path: inset(0 -2px -2px);
+  }
+}
+
+@keyframes scene-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes scene-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-typing {
+  15%,
+  85% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-dot {
+  15%,
+  45%,
+  75% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+
+  30%,
+  60% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+
+@keyframes scene-halo {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    scale: 2.6;
+  }
+}
+
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 0.95;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A sentence that types itself in, one letter at a time, with a cursor. */
+.typed {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene] .typed {
+    animation: typed-letter 1ms var(--delay) both;
+  }
+
+  [data-scene] .typed::after {
+    content: "";
+    position: absolute;
+    inset-block: 8%;
+    right: -3px;
+    width: 1.5px;
+    background: var(--color-brand-7);
+    opacity: 0;
+    visibility: visible;
+    animation: typed-cursor var(--step) var(--delay);
+  }
+
+  [data-scene] .typed[data-last]::after {
+    --cursor-off: 0;
+
+    animation: typed-cursor 1s steps(1) var(--delay) 3;
+  }
+
+  [data-scene="waiting"] .typed,
+  [data-scene="waiting"] .typed::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes typed-letter {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes typed-cursor {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: var(--cursor-off, 1);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* A paragraph that becomes clear word by word as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal-text > span {
+    /* About four words are part-way clear at any moment. */
+    --clear: calc((var(--read, 0) * (var(--words) + 4) - var(--word)) / 4);
+
+    opacity: clamp(0.2, 0.2 + var(--clear) * 0.8, 1);
+    transition: opacity 150ms linear;
+  }
+}
+
+/* Home hero: the app screen leans back, then straightens as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage {
+    perspective: min(1100px, 150vw);
+    perspective-origin: 50% 0;
+  }
+
+  .hero-screen {
+    /* Drawn at twice its size and scaled down, so its small text stays sharp
+       while it leans. */
+    position: absolute;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    max-width: none;
+    transform: rotateX(calc(var(--lean, 1) * 26deg)) scale(calc(0.5 - var(--lean, 1) * 0.02));
+    transform-origin: 50% 100%;
+    transition: transform 180ms ease-out;
+    will-change: transform;
+  }
+}
+
+/* A single sweep across both connectors, behind the numbered circles. */
+@keyframes step-flow {
+  from {
+    background-position: -82% center;
+  }
+  to {
+    background-position: 182% center;
+  }
+}
+
+/* Highlighted words in the example questions. */
+@utility mark-words {
+  text-decoration-line: underline;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 9px;
+  text-underline-offset: -4px;
+  text-decoration-color: var(--color-yellow-1);
+}
+
+/* Questions that open and close smoothly where the browser supports it. */
+.disclosure::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 260ms var(--ease-out-soft),
+    content-visibility 260ms allow-discrete;
+}
+
+.disclosure[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
