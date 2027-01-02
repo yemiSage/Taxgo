@@ -1,3 +1,4 @@
+import { RollingNumber } from "@/components/motion/rolling-number";
 import { Icon, type IconName } from "@/components/ui/icon";
 
 export function Stepper({
@@ -34,7 +35,10 @@ export function Stepper({
           <Icon name="minus" size={16} />
         </button>
         <output aria-live="polite" className="w-8 text-center text-b2 font-semibold text-grey-8">
-          {value}
+          <span className="sr-only">{value}</span>
+          <span aria-hidden="true">
+            <RollingNumber value={value} />
+          </span>
         </output>
         <button
           type="button"

@@ -3,6 +3,7 @@ import { Formula } from "@/components/how/formula";
 import { RevealText } from "@/components/how/reveal-text";
 import { HowSteps } from "@/components/how/steps";
 import { Tips } from "@/components/how/tips";
+import { SectionFade } from "@/components/motion/section-fade";
 import { ClosingBanner } from "@/components/site/closing-banner";
 import { PageHero } from "@/components/site/page-hero";
 
@@ -39,6 +40,7 @@ export default function HowPage() {
       <Tips />
       <Formula />
       <ClosingBanner />
+      <SectionFade />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import { Arrow } from "@/components/ui/arrow";
 import { Texture } from "@/components/ui/texture";
 import { links } from "@/lib/links";
 import { ScenePicture } from "./scene";
@@ -32,23 +33,31 @@ export function HomeSteps() {
   return (
     <section className="bg-brand-wash py-14 lg:py-20">
       <div className="wrap">
-        <div className="mx-auto flex max-w-180 flex-col items-center text-center">
-          <p className="text-b3 font-bold text-brand-7 uppercase">How she works</p>
-          <h2 className="mt-3 font-display text-s2 font-semibold text-grey-8 lg:text-h3">
+        <Reveal className="mx-auto flex max-w-180 flex-col items-center text-center">
+          <RevealItem as="p" className="text-b3 font-bold text-brand-7 uppercase">
+            How she works
+          </RevealItem>
+          <RevealItem as="h2" className="mt-3 font-display text-s2 font-semibold text-grey-8 lg:text-h3">
             You ask. She understands. She analyses. She delivers.
-          </h2>
-          <p className="mt-3 max-w-168 text-b3 text-[#2b302c] lg:text-b2">
+          </RevealItem>
+          <RevealItem as="p" className="mt-3 max-w-168 text-b3 text-[#2b302c] lg:text-b2">
             Tax GO is more than accounting software. She is your intelligent AI business assistant, built to
             understand your business, analyse your financial information, automate routine work and help you
             make better decisions.
-          </p>
-        </div>
+          </RevealItem>
+        </Reveal>
 
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+        <Reveal as="ol" gap={0.14} className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="rounded-[20px] border border-grey-2 bg-white p-3">
+            <RevealItem
+              as="li"
+              key={step.title}
+              className="group/step rounded-[20px] border border-grey-2 bg-white p-3 transition-colors duration-300 hover:border-brand-2"
+            >
               <div className="relative isolate flex items-center justify-center overflow-hidden rounded-xl bg-grey-2 py-5 lg:h-84 lg:py-0">
-                <Texture name={step.texture} sizes="(width >= 64rem) 381px, 92vw" />
+                <div className="absolute inset-0 -z-10 transition-[scale] duration-700 ease-out-soft group-hover/step:scale-108">
+                  <Texture name={step.texture} sizes="(width >= 64rem) 381px, 92vw" />
+                </div>
                 <ScenePicture
                   name={`step-${index + 1}`}
                   alt={step.alt}
@@ -65,21 +74,18 @@ export function HomeSteps() {
                 <h3 className="mt-3 text-b2 font-medium text-grey-8 lg:text-s2">{step.title}</h3>
                 <p className="mt-3 text-b3 lg:text-b2">{step.text}</p>
               </div>
-            </li>
+            </RevealItem>
           ))}
-        </ol>
+        </Reveal>
 
         <p className="mt-8 text-center lg:mt-10">
           <Link
             href={links.how}
-            className="group/more inline-flex items-center gap-2 text-b3 font-bold text-brand-7 underline underline-offset-4 lg:text-b2"
+            className="inline-flex items-center gap-2 text-b3 font-bold text-brand-7 underline underline-offset-4 lg:text-b2"
           >
             See more
             <span className="sr-only"> about how she works</span>
-            <Icon
-              name="arrow-right"
-              className="transition-transform duration-200 group-hover/more:translate-x-0.5"
-            />
+            <Arrow />
           </Link>
         </p>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Outfit } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { Header } from "@/components/site/header";
 import { LIVE_SITE } from "@/lib/links";
 import "./globals.css";
@@ -55,8 +56,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <Header />
-        {children}
+        <MotionProvider>
+          <Header />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

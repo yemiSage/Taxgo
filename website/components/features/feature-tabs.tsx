@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Glide } from "@/components/motion/glide";
 
 /** Jumps to a group of features, and marks the group that is on screen. */
 export function FeatureTabs({ groups }: { groups: { id: string; title: string }[] }) {
@@ -42,13 +43,16 @@ export function FeatureTabs({ groups }: { groups: { id: string; title: string }[
         ref={bar}
         className="relative overflow-x-auto scroll-smooth px-5 [scrollbar-width:none] md:px-10"
       >
-        <ul className="mx-auto flex w-max gap-1 rounded-full border border-grey-2 bg-white p-1">
+        <div className="relative mx-auto w-max rounded-full border border-grey-2 bg-white p-1">
+          <Glide active={active} className="rounded-full border border-brand-5" />
+          <ul className="flex gap-1">
           {groups.map((group) => (
             <li key={group.id}>
               <a
                 href={`#${group.id}`}
                 aria-current={group.id === active ? "true" : undefined}
-                className={`flex h-9 items-center rounded-full border px-4 text-b3 whitespace-nowrap transition-colors duration-200 lg:px-5 lg:text-b2 ${
+                data-glide={group.id === active || undefined}
+                className={`relative flex h-9 items-center rounded-full border px-4 text-b3 whitespace-nowrap transition-colors duration-200 lg:px-5 lg:text-b2 ${
                   group.id === active
                     ? "border-brand-5 font-medium text-brand-5"
                     : "border-transparent text-grey-6 hover:bg-brand-0 hover:text-brand-6 active:bg-brand-1"
@@ -58,7 +62,8 @@ export function FeatureTabs({ groups }: { groups: { id: string; title: string }[
               </a>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
       </div>
     </nav>
   );

@@ -3,6 +3,7 @@ import { HomeHero } from "@/components/home/hero";
 import { PricingCards } from "@/components/home/pricing-cards";
 import { HomeSteps } from "@/components/home/steps";
 import { Suite } from "@/components/home/suite";
+import { SectionFade } from "@/components/motion/section-fade";
 import { ClosingBanner } from "@/components/site/closing-banner";
 import { Faq } from "@/components/site/faq";
 import { homeFaqs } from "@/lib/faqs";
@@ -21,6 +22,7 @@ export default function HomePage() {
         items={homeFaqs}
       />
       <ClosingBanner />
+      <SectionFade />
     </>
   );
 }

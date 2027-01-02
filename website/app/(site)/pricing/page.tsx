@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import { SectionFade } from "@/components/motion/section-fade";
 import { PricingExplorer } from "@/components/pricing/pricing-explorer";
 import { SingleApps } from "@/components/pricing/single-apps";
 import { ClosingBanner } from "@/components/site/closing-banner";
@@ -36,20 +38,20 @@ export default function PricingPage() {
       <SingleApps />
 
       <section className="py-14 lg:py-20">
-        <div className="wrap flex flex-col gap-5 lg:min-h-26 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+        <Reveal className="wrap flex flex-col gap-5 lg:min-h-26 lg:flex-row lg:items-center lg:justify-between">
+          <RevealItem>
             <h2 className="text-b1 font-semibold text-grey-8 lg:text-s1">TG Micro Accounting Plus</h2>
             <p className="mt-2 text-b3 text-grey-6 lg:text-b2">
               Manage up to 5 companies you own with one subscription and one sign-in.
             </p>
-          </div>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
+          </RevealItem>
+          <RevealItem className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
             <p className="text-b1 font-semibold text-grey-8 lg:text-s2">₦50,000 / year</p>
             <ButtonLink href={links.startMicro} className="lg:w-49">
               Choose Micro Plus
             </ButtonLink>
-          </div>
-        </div>
+          </RevealItem>
+        </Reveal>
       </section>
 
       <Faq
@@ -60,6 +62,7 @@ export default function PricingPage() {
         tight
       />
       <ClosingBanner />
+      <SectionFade />
     </>
   );
 }

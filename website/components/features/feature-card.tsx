@@ -1,23 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
+import { Reveal } from "@/components/motion/reveal";
+import { Arrow } from "@/components/ui/arrow";
 import { Texture } from "@/components/ui/texture";
 import type { Feature } from "@/lib/features";
 import { links } from "@/lib/links";
 
-export function FeatureCard({ feature }: { feature: Feature }) {
+/** `column` is its place in the row of three, so a row eases in from left to right. */
+export function FeatureCard({ feature, column }: { feature: Feature; column: number }) {
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-xl border border-grey-2 bg-white transition-colors hover:border-grey-3">
-      <div className="relative isolate h-43 overflow-hidden px-4 pt-8.75 pb-5.75">
-        <Texture name={feature.texture} sizes="(width >= 64rem) 403px, (width >= 40rem) 48vw, 92vw" />
-        <div className="relative h-full transition-transform duration-300 ease-out-soft group-hover:scale-106 group-has-focus-visible:scale-106">
-          <Image
-            src={`/images/features/${feature.art}.svg`}
-            alt=""
-            fill
-            unoptimized
-            className="object-contain"
-          />
+    <Reveal
+      as="li"
+      solo
+      delay={column * 0.09}
+      className="group arrow-host relative flex flex-col overflow-hidden rounded-xl border border-grey-2 bg-white transition-colors duration-300 hover:border-brand-2"
+    >
+      <div className="p-1">
+        <div className="relative isolate h-43 overflow-hidden rounded-lg px-4 pt-8.75 pb-5.75">
+          <Texture name={feature.texture} sizes="(width >= 64rem) 395px, (width >= 40rem) 48vw, 92vw" />
+          <div className="relative h-full transition-transform duration-500 ease-out-soft group-hover:scale-106 group-has-focus-visible:scale-106">
+            <Image
+              src={`/images/features/${feature.art}.svg`}
+              alt=""
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          </div>
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -32,13 +41,9 @@ export function FeatureCard({ feature }: { feature: Feature }) {
           className="mt-3 flex items-center gap-1 text-[0.8125rem] leading-5 font-medium text-brand-5"
         >
           Read more
-          <Icon
-            name="arrow-right"
-            size={14}
-            className="transition-transform duration-200 group-hover:translate-x-0.5"
-          />
+          <Arrow size={14} />
         </span>
       </div>
-    </li>
+    </Reveal>
   );
 }

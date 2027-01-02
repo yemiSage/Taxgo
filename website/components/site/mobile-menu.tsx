@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { links } from "@/lib/links";
 import { productGroups, resourceGroups, solutionGroups } from "@/lib/nav";
 
@@ -56,9 +57,7 @@ export function MobileMenu({
                 {group.items.map((item) => (
                   <li key={item.slug}>
                     <Link href={item.href} onClick={onNavigate} className="flex items-center gap-3 py-2">
-                      <span className="grid size-8.5 shrink-0 place-items-center rounded-[5px] border border-grey-2 text-brand-5">
-                        <Icon name={item.icon} />
-                      </span>
+                      <ProductLogo slug={item.slug} />
                       <span>
                         <span className="block text-b2 font-medium text-grey-7">{item.name}</span>
                         <span className="mt-0.5 block text-b3 text-grey-6">{item.summary}</span>

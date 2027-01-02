@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FeatureCard } from "@/components/features/feature-card";
 import { FeatureTabs } from "@/components/features/feature-tabs";
+import { SectionFade } from "@/components/motion/section-fade";
 import { ClosingBanner } from "@/components/site/closing-banner";
 import { Faq } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
@@ -39,8 +40,8 @@ export default function FeaturesPage() {
                 </h2>
               </div>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
-                {group.features.map((feature) => (
-                  <FeatureCard key={feature.slug} feature={feature} />
+                {group.features.map((feature, index) => (
+                  <FeatureCard key={feature.slug} feature={feature} column={index % 3} />
                 ))}
               </ul>
             </section>
@@ -55,6 +56,7 @@ export default function FeaturesPage() {
         items={featureFaqs}
       />
       <ClosingBanner />
+      <SectionFade />
     </>
   );
 }

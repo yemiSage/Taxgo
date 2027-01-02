@@ -1,5 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 
+/** When entrances and other extra movement are allowed. Smaller screens only fade (`PHONE_FADE`). */
+export const DESKTOP_MOTION = "(width >= 64rem) and (prefers-reduced-motion: no-preference)";
+
+/** When each section fades in as one piece. The same condition is in globals.css, at `[data-fade]`. */
+export const PHONE_FADE = "(width < 64rem) and (prefers-reduced-motion: no-preference)";
+
 /** Runs `update` now, and once per frame while the page scrolls or changes size. Returns a way to stop. */
 export function onScroll(update: () => void) {
   let request = 0;
@@ -34,15 +40,19 @@ export function whenSeen(element: Element, then: () => void, options: Intersecti
 
 /**
  * For something that plays once when it is scrolled into view. Put
- * the answer in `data-scene`. It stays undefined, the finished state, for people who prefer less motion.
+ * the answer in `data-scene`. It stays undefined, the finished state, where `allowed` does not match.
  */
-export function usePlayWhenSeen(box: RefObject<Element | null>, wait = 0) {
+export function usePlayWhenSeen(
+  box: RefObject<Element | null>,
+  wait = 0,
+  allowed = "(prefers-reduced-motion: no-preference)",
+) {
   const [state, setState] = useState<"waiting" | "playing">();
 
   useEffect(() => {
     const element = box.current;
     if (!element) return;
-    if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    if (!matchMedia(allowed).matches) return;
     let timer: ReturnType<typeof setTimeout>;
     const stops = [
       whenSeen(element, () => setState("waiting"), { rootMargin: "600px" }),
@@ -52,7 +62,7 @@ export function usePlayWhenSeen(box: RefObject<Element | null>, wait = 0) {
       stops.forEach((stop) => stop());
       clearTimeout(timer);
     };
-  }, [box, wait]);
+  }, [box, wait, allowed]);
 
   return state;
 }

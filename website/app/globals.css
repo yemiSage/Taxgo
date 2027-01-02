@@ -29,6 +29,7 @@
   --color-warm-4: #f59f5d;
   --color-warm-5: #ec8a35;
   --color-warm-6: #c2690a;
+  --color-warm-7: #944d00;
   --color-warm-8: #673400;
   --color-warm-9: #3e1c00;
 
@@ -45,6 +46,11 @@
 
   --color-blue-1: #a9c6f5;
   --color-blue-5: #2563c9;
+  /* US tax map, from low rates to high. The highest is blue-5. */
+  --color-sky-1: #e3edfd;
+  --color-sky-2: #c6daf9;
+  --color-sky-3: #a3c1f5;
+  --color-sky-4: #7ba3ee;
   --color-yellow-1: #fbe08a;
   --color-yellow-5: #f5c533;
 
@@ -523,6 +529,31 @@
   text-decoration-color: var(--color-yellow-1);
 }
 
+/* The country that a link or the search has just opened. */
+.place {
+  position: relative;
+}
+
+.place:target::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  border-radius: 0.75rem;
+  background: var(--color-brand-0);
+  animation: place-found 2.4s ease-out 0.5s both;
+}
+
+@keyframes place-found {
+  from {
+    background: color-mix(in srgb, var(--color-brand-1) 60%, white);
+  }
+
+  to {
+    background: transparent;
+  }
+}
+
 /* Questions that open and close smoothly where the browser supports it. */
 .disclosure::details-content {
   height: 0;
@@ -534,6 +565,12 @@
 
 .disclosure[open]::details-content {
   height: auto;
+}
+
+/* Set for a moment while the page works out where a question will be. */
+[data-still] :is(.disclosure, .disclosure *),
+[data-still] .disclosure::details-content {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -550,4 +587,219 @@
     transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+ * Motion. Sections ease in with Motion (`components/motion/reveal.tsx`); the
+ * rest is here. On phones each section only fades in, and cards never lift or
+ * cast a shadow.
+ */
+
+/* The pieces inside a section do not move: on phones, in print, without scripts, and with less motion. */
+@media (width < 64rem), (prefers-reduced-motion: reduce), (scripting: none), print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* On phones a section fades in as one piece (`components/motion/section-fade.tsx`). */
+@media screen and (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  [data-fade] > * {
+    transition: opacity 500ms ease-out;
+  }
+
+  /* Has to come after the rule above, which shows the single pieces inside. */
+  [data-fade="waiting"] > * {
+    opacity: 0 !important;
+  }
+}
+
+@media print {
+  .rise > span,
+  .rise-letters > path,
+  .tick-pop {
+    animation: none !important;
+  }
+}
+
+/* If the animation code never arrives, show everything after a while. */
+html:not([data-motion]) [data-reveal] {
+  animation: reveal-anyway 400ms 6s forwards;
+}
+
+@keyframes reveal-anyway {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  /* The top of a page, which should not wait for any script. */
+  .enter {
+    animation: enter 900ms var(--ease-out-soft) calc(var(--enter, 0) * 90ms) backwards;
+  }
+
+  .enter-settle {
+    animation: enter-settle 1800ms var(--ease-out-soft) backwards;
+  }
+
+  /* Each word of a large title rises from behind its own line. */
+  .rise,
+  .rise > span {
+    display: inline-block;
+  }
+
+  .rise {
+    clip-path: inset(-0.1em -0.2em -0.22em);
+  }
+
+  .rise > span {
+    animation: rise 950ms var(--ease-out-soft) calc(var(--word) * 55ms) backwards;
+  }
+
+  /* The large name in the footer. Its drawing cuts off what is still below the line. */
+  .rise-letters > path {
+    animation: rise 1100ms var(--ease-out-soft) calc(var(--word) * 70ms) backwards;
+  }
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-seen="false"] .rise > span,
+  [data-seen="false"] .rise-letters > path,
+  [data-seen="false"] .tick-pop {
+    animation-play-state: paused;
+  }
+
+  .tick-pop {
+    animation: tick-pop 500ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(350ms + var(--tick) * 55ms) backwards;
+  }
+
+  [data-scene] .scene-part[data-move="settle"] {
+    --duration: 1400ms;
+
+    animation-name: scene-settle;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes enter-settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 125%;
+  }
+}
+
+@keyframes tick-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes scene-settle {
+  from {
+    scale: 1.07;
+  }
+}
+
+/* Button text that rolls up to a copy of itself. The copy is a text shadow with no blur. */
+.roll {
+  display: block;
+  line-height: 1.5;
+  clip-path: inset(0 -0.2em);
+}
+
+.roll > span {
+  display: block;
+}
+
+.arrow {
+  display: inline-grid;
+  flex-shrink: 0;
+  overflow: clip;
+}
+
+.arrow > * {
+  grid-area: 1 / 1;
+}
+
+.arrow > :first-child {
+  translate: -110%;
+}
+
+@media (hover: hover) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  .roll > span {
+    text-shadow: 0 1.5em currentColor;
+    transition: translate 420ms var(--ease-out-soft);
+  }
+
+  a:hover > .roll > span,
+  button:enabled:hover > .roll > span {
+    translate: 0 -1.5em;
+  }
+
+  .arrow > * {
+    transition: translate 420ms var(--ease-out-soft);
+  }
+
+  :is(a, button, .arrow-host):hover .arrow > :first-child {
+    translate: 0;
+    transition-delay: 60ms;
+  }
+
+  :is(a, button, .arrow-host):hover .arrow > :last-child {
+    translate: 110%;
+  }
+}
+
+/* A line that draws itself under a text link. */
+@utility underline-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    color 200ms,
+    background-size 380ms var(--ease-out-soft);
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* The sliding highlight takes over from the chosen option's own background. */
+:has(> [data-pill="always"]) [data-glide] {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+@media (width >= 64rem) {
+  :has(> [data-pill="desktop"]) [data-glide] {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+
+/* The still icon stays until its Lottie file is ready. Both take the text colour. */
+.lottie-box {
+  position: absolute;
+  inset: 0;
+}
+
+.lottie-box path {
+  fill: currentColor;
+}
+
+.lottie-still:has(+ .lottie-box[data-ready]) {
+  visibility: hidden;
 }

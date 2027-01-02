@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { Chat } from "@/components/chat/chat";
 import { Footer } from "@/components/site/footer";
 
-/** Every page with a footer. The coming soon page sits outside this folder, so it has none. */
+/** Every page with a footer and the chat. The coming soon page sits outside this folder, so it has neither. */
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <Chat />
     </>
   );
 }

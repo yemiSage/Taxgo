@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { Arrow } from "@/components/ui/arrow";
 import { buttonClass } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 
 /**
  * Set NEXT_PUBLIC_NEWSLETTER_URL to the address of your mailing list to switch
@@ -48,7 +48,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <div className="flex h-14.5 items-center gap-2 rounded-full border border-grey-3 bg-white p-2 pl-5 transition-colors focus-within:border-brand-5">
+      <div className="flex h-11 items-center gap-2 rounded-full border border-grey-3 bg-white p-[3px] pl-4 transition-colors focus-within:border-brand-5">
         <label htmlFor={id} className="sr-only">
           Email address
         </label>
@@ -61,21 +61,18 @@ export function NewsletterForm() {
           placeholder="Email address"
           aria-describedby={`${id}-status`}
           onChange={() => status !== "sending" && setStatus("idle")}
-          className="min-w-0 flex-1 bg-transparent text-b2 text-grey-8 outline-none placeholder:text-grey-6 lg:text-b3"
+          className="h-full min-w-0 flex-1 bg-transparent text-b2 text-grey-8 outline-none placeholder:text-grey-6 lg:text-b3"
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className={buttonClass("primary", "md", "group/button")}
+          className={buttonClass("primary", "field", "group/button")}
         >
           Subscribe
-          <Icon
-            name="arrow-right"
-            className="transition-transform duration-200 group-hover/button:translate-x-1"
-          />
+          <Arrow size={16} />
         </button>
       </div>
-      <p id={`${id}-status`} role="status" className="pt-2 pl-5 text-b3 text-grey-7 empty:hidden">
+      <p id={`${id}-status`} role="status" className="pt-2 pl-4 text-b3 text-grey-7 empty:hidden">
         {messages[status]}
       </p>
     </form>

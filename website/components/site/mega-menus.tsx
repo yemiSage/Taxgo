@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Arrow } from "@/components/ui/arrow";
 import { Icon } from "@/components/ui/icon";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { Texture } from "@/components/ui/texture";
 import { links } from "@/lib/links";
 import { productGroups, resourceGroups, solutionGroups } from "@/lib/nav";
@@ -36,11 +38,7 @@ function TextLink({ href, onNavigate, children }: MenuProps & { href: string; ch
       className="group/link inline-flex items-center gap-1 text-cap font-semibold text-brand-5 transition-colors hover:text-brand-7"
     >
       {children}
-      <Icon
-        name="arrow-right"
-        size={16}
-        className="transition-transform duration-200 group-hover/link:translate-x-1"
-      />
+      <Arrow size={16} />
     </Link>
   );
 }
@@ -82,11 +80,9 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="group/item -mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-brand-wash"
+                    className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-brand-wash"
                   >
-                    <span className="grid size-8.5 shrink-0 place-items-center rounded-[5px] border border-grey-2 bg-white text-brand-5 transition-colors duration-200 group-hover/item:border-brand-5 group-hover/item:bg-brand-5 group-hover/item:text-white">
-                      <Icon name={item.icon} />
-                    </span>
+                    <ProductLogo slug={item.slug} />
                     <span>
                       <span className="block text-b3 font-medium text-grey-7">{item.name}</span>
                       <span className="block text-cap text-grey-6">{item.summary}</span>
@@ -173,10 +169,7 @@ export function ResourcesMenu({ onNavigate }: MenuProps) {
           </span>
           <span className="flex h-13.75 items-center justify-between px-5 text-b2 text-grey-9">
             Open the Help Center
-            <Icon
-              name="arrow-right"
-              className="transition-transform duration-200 group-hover/help:translate-x-1"
-            />
+            <Arrow />
           </span>
         </Link>
       }

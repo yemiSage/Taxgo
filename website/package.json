@@ -6,9 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "knowledge": "tsx scripts/read-pages.mts",
+    "test:assistant": "tsx scripts/test-assistant.mts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@number-flow/react": "^0.6.2",
+    "lottie-web": "^5.13.0",
+    "motion": "^15.1.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -20,7 +26,9 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "node-html-parser": "^9.1.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.18",
     "typescript": "^5"
   }
 }

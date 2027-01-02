@@ -1,4 +1,12 @@
+import type { CSSProperties } from "react";
 import { Marked } from "./marked";
+
+/*
+ * The parts marked `scene-part` move once when their tip opens (see `Scene` and
+ * globals.css): bars grow, questions arrive one by one, the button is pressed.
+ */
+const after = (delay: number, more?: Record<string, string>) =>
+  ({ "--delay": `${delay}ms`, "--duration": "650ms", ...more }) as CSSProperties;
 
 const cash = [
   { month: "Jan", today: 42, hires: 42 },
@@ -33,11 +41,19 @@ export function CashChart() {
         aria-label="Bar chart. With today’s team, cash grows each month. With two hires, it falls a little by June."
         className="mt-4 flex justify-between"
       >
-        {cash.map(({ month, today, hires }) => (
+        {cash.map(({ month, today, hires }, index) => (
           <div key={month} className="w-9 sm:w-10.75">
             <div className="flex h-16 items-end gap-0.75">
-              <span className="flex-1 rounded-t-sm bg-blue-1" style={{ height: today }} />
-              <span className="flex-1 rounded-t-sm bg-blue-5" style={{ height: hires }} />
+              <span
+                data-move="grow-up"
+                className="scene-part flex-1 rounded-t-sm bg-blue-1"
+                style={{ height: today, ...after(250 + index * 60) }}
+              />
+              <span
+                data-move="grow-up"
+                className="scene-part flex-1 rounded-t-sm bg-blue-5"
+                style={{ height: hires, ...after(330 + index * 60) }}
+              />
             </div>
             <p className="mt-2 text-center text-cap text-grey-6">{month}</p>
           </div>
@@ -66,12 +82,20 @@ export function BudgetChart() {
         aria-label="Salaries are just under budget. Marketing is well over budget."
         className="mt-4 space-y-3"
       >
-        {budget.map(({ label, actual, planned, colour }) => (
+        {budget.map(({ label, actual, planned, colour }, index) => (
           <div key={label} className="flex items-center text-b3 text-grey-8">
             <span className="w-22 shrink-0">{label}</span>
             <span className="flex-1 space-y-0.75">
-              <span className={`block h-1.5 rounded-[2px] ${colour}`} style={{ width: `${actual / 4.44}%` }} />
-              <span className="block h-1.5 rounded-[2px] bg-grey-3" style={{ width: `${planned / 4.44}%` }} />
+              <span
+                data-move="grow-right"
+                className={`scene-part block h-1.5 rounded-[2px] ${colour}`}
+                style={{ width: `${actual / 4.44}%`, ...after(250 + index * 180) }}
+              />
+              <span
+                data-move="grow-right"
+                className="scene-part block h-1.5 rounded-[2px] bg-grey-3"
+                style={{ width: `${planned / 4.44}%`, ...after(330 + index * 180) }}
+              />
             </span>
           </div>
         ))}
@@ -88,7 +112,11 @@ export function RemindersReady() {
         <p className="mt-1 text-b3 text-grey-6">Nothing is sent until you approve</p>
       </div>
       {/* Part of the picture, not a real button. */}
-      <span className="flex h-10 shrink-0 items-center rounded-full bg-brand-7 px-6 text-b2 font-medium text-white">
+      <span
+        data-move="press"
+        style={after(700)}
+        className="scene-part flex h-10 shrink-0 items-center rounded-full bg-brand-7 px-6 text-b2 font-medium text-white"
+      >
         Approve
       </span>
     </div>
@@ -106,10 +134,12 @@ const followUps = [
 export function FollowUps() {
   return (
     <ol className="space-y-5 text-b3 text-grey-8 lg:text-b2">
-      {followUps.map((question) => (
+      {followUps.map((question, index) => (
         <li
           key={question}
-          className="relative pl-6 before:absolute before:top-1.5 before:left-0 before:size-2 before:rounded-full before:bg-grey-3 not-last:after:absolute not-last:after:top-5 not-last:after:-bottom-4 not-last:after:left-[3.5px] not-last:after:w-px not-last:after:bg-grey-2 last:before:bg-brand-7 lg:before:top-2 lg:not-last:after:top-6"
+          data-move="arrive"
+          style={after(150 + index * 130, { "--from": "0 10px" })}
+          className="scene-part relative pl-6 before:absolute before:top-1.5 before:left-0 before:size-2 before:rounded-full before:bg-grey-3 not-last:after:absolute not-last:after:top-5 not-last:after:-bottom-4 not-last:after:left-[3.5px] not-last:after:w-px not-last:after:bg-grey-2 last:before:bg-brand-7 lg:before:top-2 lg:not-last:after:top-6"
         >
           <Marked>{question}</Marked>
         </li>

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Reveal } from "@/components/motion/reveal";
 import { Icon, type IconName } from "@/components/ui/icon";
-import { Logo } from "@/components/ui/logo";
+import { Logo, Wordmark } from "@/components/ui/logo";
 import { links } from "@/lib/links";
 import { NewsletterForm } from "./newsletter-form";
 import { CountrySelect, LanguageSelect } from "./region-select";
@@ -59,19 +60,32 @@ const socials: { icon: IconName; label: string; href: string }[] = [
   { icon: "mail", label: "Email", href: links.contact },
 ];
 
+/**
+ * No boxes: everything hangs from the large name at the bottom. The brand and the
+ * newsletter stand over "Tax"; on a wide screen the menus start where "GO" does.
+ */
 export function Footer() {
   return (
     <footer className="bg-brand-wash">
-      <div className="wrap flex flex-col gap-10 pt-12 pb-6 lg:gap-16 lg:py-10">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:flex lg:justify-between lg:gap-8">
-          <div className="col-span-2 max-w-85 lg:w-66 lg:shrink">
-            <Link href={links.home} className="inline-block rounded-sm">
-              <Logo id="footer-logo" height={28} />
-            </Link>
-            <p className="mt-4 text-b3">
-              A suite of business apps on the same books: invoicing, accounting, payroll, stock and more.
-            </p>
-            <ul className="mt-4 flex gap-4 text-grey-7 lg:mt-3">
+      <div className="wrap pt-12 pb-6 lg:pt-16 lg:pb-8">
+        <div className="grid gap-y-10 lg:grid-cols-2 min-[90rem]:grid-cols-[57.5%_1fr]">
+          <div className="flex flex-col gap-8 md:max-lg:grid md:max-lg:grid-cols-2 lg:max-w-86 lg:gap-10">
+            <div className="max-w-86">
+              <Link href={links.home} className="block w-fit rounded-sm">
+                <Logo id="footer-logo" height={28} />
+              </Link>
+              <p className="mt-4 text-b3">
+                A suite of business apps on the same books: invoicing, accounting, payroll, stock and more.
+              </p>
+            </div>
+            <div className="max-w-100">
+              <h2 className="text-b2 font-semibold text-grey-8">Newsletter</h2>
+              <p className="mt-1 mb-4 text-b3">
+                Tax dates, product updates and practical tips for keeping your books in order.
+              </p>
+              <NewsletterForm />
+            </div>
+            <ul className="mt-auto flex gap-4 text-grey-7">
               {socials.map((social) => (
                 <li key={social.label}>
                   <Link href={social.href} aria-label={social.label} className="block transition-colors hover:text-brand-5">
@@ -82,49 +96,44 @@ export function Footer() {
             </ul>
           </div>
 
-          {columns.map((column) => (
-            <div key={column.title} className={column.wide ? "col-span-2" : ""}>
-              <h2 className="text-b2 font-semibold text-grey-8 lg:text-b1">{column.title}</h2>
-              <ul
-                className={`mt-5 grid gap-x-5 gap-y-4 text-b3 lg:grid-cols-1 lg:gap-y-3 ${
-                  column.wide ? "grid-cols-2" : ""
-                }`}
-              >
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="text-grey-7 transition-colors hover:text-brand-5">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <div className="col-span-2 lg:w-86 lg:shrink">
-            <h2 className="text-b2 font-semibold text-grey-8 lg:text-b1">Newsletter</h2>
-            <p className="mt-5 mb-5 text-b3">
-              Tax dates, product updates and practical tips for keeping your books in order.
-            </p>
-            <NewsletterForm />
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:flex md:justify-between">
+            {columns.map((column) => (
+              <div key={column.title} className={column.wide ? "max-md:col-span-2" : ""}>
+                <h2 className="text-b2 font-semibold text-grey-8">{column.title}</h2>
+                <ul
+                  className={`mt-5 grid gap-x-5 gap-y-4 text-b3 md:grid-cols-1 md:gap-y-3 ${
+                    column.wide ? "grid-cols-2" : ""
+                  }`}
+                >
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="underline-draw text-grey-7 hover:text-brand-5">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col-reverse items-center gap-5 rounded-2xl border border-brand-1 bg-white p-6 text-center text-b3 text-grey-6 lg:flex-row lg:gap-6 lg:py-4 lg:text-left">
-          <p className="max-lg:text-cap lg:mr-auto">
-            © 2026 Taxgoglobal Corporation. All rights reserved.
-          </p>
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+        <Reveal className="mt-12 lg:mt-20">
+          <Wordmark className="aspect-[1248/220] text-brand-1 opacity-20" />
+        </Reveal>
+
+        <div className="mt-5 flex flex-col gap-4 text-b3 text-grey-6 md:flex-row md:flex-wrap md:justify-between lg:mt-6">
+          <p className="order-last max-md:text-cap md:max-lg:w-full lg:order-first">© 2027 Taxgoglobal Corporation. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {legal.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="transition-colors hover:text-brand-5">
+                <Link href={link.href} className="underline-draw hover:text-brand-5">
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <span className="h-px w-full bg-grey-2 lg:h-5 lg:w-px" />
-          <div className="flex items-center gap-6 font-medium text-grey-8">
+          <div className="flex items-center gap-6 font-medium">
             <LanguageSelect />
             <CountrySelect />
           </div>

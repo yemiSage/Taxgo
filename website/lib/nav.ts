@@ -95,14 +95,12 @@ export const resourceGroups: { title: string; items: ResourceItem[] }[] = [
         icon: "tax-coverage-by-country",
         href: links.taxCoverage,
       },
-      { title: "What’s new", text: "New features as they ship", icon: "what-s-new", href: links.updates },
     ],
   },
   {
     title: "Support",
     items: [
       { title: "Help Center", text: "Guides for every app", icon: "help-center", href: links.help },
-      { title: "Help and support", text: "Get help inside the app", icon: "help-and-support", href: links.helpAndSupport },
       {
         title: "Work with an accountant",
         text: "Qualified help, on demand",

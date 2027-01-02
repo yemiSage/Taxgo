@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type ComponentType } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
+import { RollLabel } from "@/components/ui/roll-label";
 import { links } from "@/lib/links";
 import { ProductsMenu, ResourcesMenu, SolutionsMenu } from "./mega-menus";
 import { MenuPanel } from "./menu-panel";
@@ -23,7 +24,12 @@ type Menu = {
 const menus: Menu[] = [
   { id: "products", label: "Products", Panel: ProductsMenu, paths: [] },
   { id: "solutions", label: "Solutions", Panel: SolutionsMenu, paths: [] },
-  { id: "resources", label: "Resources", Panel: ResourcesMenu, paths: [links.features, links.how] },
+  {
+    id: "resources",
+    label: "Resources",
+    Panel: ResourcesMenu,
+    paths: [links.features, links.how, links.taxCoverage, links.help, links.accountants],
+  },
 ];
 
 /**
@@ -192,7 +198,7 @@ export function Header() {
             href={links.register}
             className="rounded-full bg-brand-6 px-4 py-1.25 text-b3 text-brand-0 transition duration-200 hover:bg-brand-7 active:scale-[0.98] active:bg-brand-8"
           >
-            Get started
+            <RollLabel>Get started</RollLabel>
           </Link>
         </div>
 

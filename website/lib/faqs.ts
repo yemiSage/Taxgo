@@ -1,4 +1,9 @@
-export type Faq = { question: string; answer: string };
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Lets a link open this question, as in /help#talk-to-a-person. */
+  id?: string;
+};
 
 const importData: Faq = {
   question: "Can I bring my data from another program?",
@@ -111,5 +116,88 @@ export const featureFaqs: Faq[] = [
     question: "Can I choose what each person sees?",
     answer:
       "Yes. Give each person one of nine roles: Owner, Admin, Accountant, Viewer, Sales, Purchasing, Inventory, HR or Cashier.",
+  },
+];
+
+export const taxFaqs: Faq[] = [
+  {
+    question: "Does Tax GO pick the right rate by itself?",
+    answer:
+      "It applies the current rules for each country you operate in. For a US sale, it uses the customer’s address, the product and any exemption, never the state average.",
+  },
+  {
+    question: "What happens to old invoices when a rate changes?",
+    answer:
+      "They keep the rate that applied on the day. Tax GO stores the date each rate starts, so a change only affects new sales.",
+  },
+  {
+    question: "Can I charge reduced rates and apply exemptions?",
+    answer:
+      "Yes. Where a country has reduced rates, you can use them. For US sales, exemption certificates stay on file and valid ones are applied for you.",
+  },
+  {
+    question: "Does it send e-invoices to the tax authority?",
+    answer:
+      "No. Systems such as Peppol, ZATCA and Making Tax Digital are listed so you know what applies. Tax GO does not submit invoices to them.",
+  },
+  {
+    question: "Does Tax GO file my returns?",
+    answer:
+      "No. It prepares the figures and reports, and shows the filing schedule. You or your accountant file the return with the tax authority.",
+  },
+  {
+    question: "Where do the rates come from?",
+    answer:
+      "From official sources, such as the European Commission and US state revenue data. US rates by address come from a service that is updated regularly.",
+  },
+  {
+    question: "What if my country isn’t on this list?",
+    answer:
+      "This page shows the major markets. Tax GO covers the rules of more than 100 countries, so contact us and ask about yours.",
+  },
+];
+
+export const helpFaqs: Faq[] = [
+  {
+    id: "talk-to-a-person",
+    question: "How do I talk to a person?",
+    answer:
+      "Open Help inside the app and start a chat. You get an answer straight away, and a person joins when it is needed. You can also call +1 (800) 929-7218.",
+  },
+  {
+    id: "move-my-data",
+    question: "Can someone help me move my data?",
+    answer:
+      "Yes. Call us or send a message, and our team will talk it through with you. To do it yourself, upload an Excel or CSV file. Tax GO matches the columns and checks every row before anything is saved.",
+  },
+  {
+    id: "languages",
+    question: "Which languages can I use?",
+    answer:
+      "English, French, Spanish, Portuguese and Arabic, which reads from right to left. The assistant answers in the language you write in.",
+  },
+  {
+    id: "missing-app",
+    question: "Why can’t I see an app in my menu?",
+    answer:
+      "Your menu shows only the apps in your package, and only what your role allows. Some features appear only in certain countries. Ask your owner or admin to check.",
+  },
+  {
+    id: "undo",
+    question: "Can I undo something she did?",
+    answer:
+      "Yes. She shows you each entry first, and nothing is saved until you press Confirm. If it is already in your books, you reverse it. The original stays on record, so your history is complete.",
+  },
+  {
+    id: "who-sees-my-data",
+    question: "Who can see my data?",
+    answer:
+      "Your team sees only what each role allows. A cashier sees the till, for example, but not the books or payroll. Our staff, and the services that run Tax GO, get access only when their work needs it.",
+  },
+  {
+    id: "my-own-accountant",
+    question: "Can I work with my own accountant?",
+    answer:
+      "Yes. Invite them with the Accountant role, and they work directly in your books. If you don’t have one, ask us to introduce you to an independent accounting firm.",
   },
 ];

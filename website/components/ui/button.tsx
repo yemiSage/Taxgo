@@ -1,9 +1,10 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Children, type ComponentProps, type ReactNode } from "react";
 import Link from "next/link";
-import { Icon } from "./icon";
+import { Arrow } from "./arrow";
+import { RollLabel } from "./roll-label";
 
 type Look = "primary" | "dark" | "outline" | "ghost" | "white" | "pale" | "soft" | "warm";
-type Size = "md" | "sm";
+type Size = "md" | "field" | "sm";
 
 /** Colours at rest, under the pointer and while pressed, as in the Figma button. */
 const looks: Record<Look, string> = {
@@ -20,12 +21,21 @@ const looks: Record<Look, string> = {
 
 const sizes: Record<Size, string> = {
   md: "h-10 px-4 text-b2",
+  /** Inside a text field. */
+  field: "h-9 px-4 text-b3",
   sm: "h-8 px-3 text-cap",
 };
 
 export const buttonClass = (look: Look = "primary", size: Size = "md", className = "") =>
   `inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 active:scale-[0.98] ${looks[look]} ${sizes[size]} ${className}`;
 
+const isText = (children: ReactNode) =>
+  Children.toArray(children).every((child) => typeof child === "string" || typeof child === "number");
+
+/**
+ * Under the pointer one thing moves: the arrow passes through, or, without an
+ * arrow, the text rolls up.
+ */
 export function ButtonLink({
   look,
   size,
@@ -36,20 +46,17 @@ export function ButtonLink({
 }: Omit<ComponentProps<typeof Link>, "children"> & {
   look?: Look;
   size?: Size;
-  /** Adds an arrow after the text. */
-  arrow?: boolean;
+  /** Adds an arrow after the text, or one that points back before it. */
+  arrow?: boolean | "back";
   children: ReactNode;
 }) {
+  const arrowSize = size === "sm" ? 16 : 20;
+
   return (
     <Link className={buttonClass(look, size, `group/button ${className ?? ""}`)} {...props}>
-      {children}
-      {arrow && (
-        <Icon
-          name="arrow-right"
-          size={size === "sm" ? 16 : 20}
-          className="transition-transform duration-200 group-hover/button:translate-x-1"
-        />
-      )}
+      {arrow === "back" && <Arrow size={arrowSize} back />}
+      {!arrow && isText(children) ? <RollLabel>{children}</RollLabel> : children}
+      {arrow === true && <Arrow size={arrowSize} />}
     </Link>
   );
 }

@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import { RollingNumber } from "@/components/motion/rolling-number";
 import { CountrySelect } from "@/components/site/region-select";
 import { BillingToggle } from "@/components/ui/billing-toggle";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,7 +12,6 @@ import { links } from "@/lib/links";
 import {
   formatNumber,
   MAX_USERS,
-  naira,
   priceFor,
   rates,
   SAVING,
@@ -85,18 +86,23 @@ export function PricingCards() {
   return (
     <section className="py-14 lg:py-20">
       <div className="wrap">
-        <div className="mx-auto flex max-w-172.5 flex-col items-center text-center">
-          <p className="text-b3 font-bold text-brand-7 uppercase">Pricing</p>
-          <h2 className="mt-3 max-w-72 font-display text-s2 font-semibold text-grey-8 lg:max-w-none lg:text-h3 lg:whitespace-nowrap">
+        <Reveal className="mx-auto flex max-w-172.5 flex-col items-center text-center">
+          <RevealItem as="p" className="text-b3 font-bold text-brand-7 uppercase">
+            Pricing
+          </RevealItem>
+          <RevealItem
+            as="h2"
+            className="mt-3 max-w-72 font-display text-s2 font-semibold text-grey-8 lg:max-w-none lg:text-h3 lg:whitespace-nowrap"
+          >
             Pick a package. Pay in your currency.
-          </h2>
-          <p className="mt-3 max-w-168 text-b3 text-[#2b302c] lg:text-b2">
+          </RevealItem>
+          <RevealItem as="p" className="mt-3 max-w-168 text-b3 text-[#2b302c] lg:text-b2">
             One price for each company, with 5 users included. Start with the app you need and move up to the
             Tax GO Suite at any time.
-          </p>
-        </div>
+          </RevealItem>
+        </Reveal>
 
-        <div className="mt-8 flex flex-col items-center lg:mt-20">
+        <Reveal solo className="mt-8 flex flex-col items-center lg:mt-20">
           <p className="text-b3 text-grey-7 lg:text-b2">
             Up to <b className="font-semibold text-grey-8">{usersLabel}</b> per company
           </p>
@@ -109,19 +115,22 @@ export function PricingCards() {
           </p>
           <UsersSlider step={step} onChange={setStep} label={usersLabel} />
           <BillingToggle value={billing} onChange={setBilling} className="mt-8 lg:mt-10" />
-        </div>
+        </Reveal>
 
-        <ul className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3">
+        <Reveal as="ul" gap={0.14} className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3">
           {cards.map((card) => (
             <PriceCard key={card.id} card={card} users={users} usersLabel={usersLabel} billing={billing} />
           ))}
-        </ul>
+        </Reveal>
 
-        <div className="mt-4 flex flex-col gap-5 rounded-[20px] border border-dashed border-brand-1 bg-brand-wash p-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal
+          solo
+          className="mt-4 flex flex-col gap-5 rounded-[20px] border border-dashed border-brand-1 bg-brand-wash p-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div className="shrink-0">
             <p className="text-cap text-grey-8">Just need one job done? Each app is</p>
             <p className="mt-1 flex items-baseline gap-2 font-display text-s2 font-semibold text-grey-8 lg:text-h5">
-              {naira(priceFor(rates.singleApp, "yearly", users))}
+              <RollingNumber prefix="₦" value={priceFor(rates.singleApp, "yearly", users)} />
               <span className="font-sans text-b3 font-medium text-grey-6">/year</span>
             </p>
           </div>
@@ -145,7 +154,7 @@ export function PricingCards() {
           >
             See all packages
           </ButtonLink>
-        </div>
+        </Reveal>
 
         <p className="mt-6 text-center text-b3 text-grey-6">
           No credit card needed to start. Each extra 5 users adds 25% to the price.
@@ -173,9 +182,12 @@ function PriceCard({
   const quiet = isSuite ? "text-brand-2" : "text-grey-6";
 
   return (
-    <li
-      className={`flex flex-col rounded-[20px] border lg:min-h-[555px] px-6 pt-6 pb-7 ${
-        isSuite ? "border-brand-9 bg-brand-9 text-grey-2" : "border-grey-3 bg-white text-grey-7"
+    <RevealItem
+      as="li"
+      className={`flex flex-col rounded-[20px] border px-6 pt-6 pb-7 transition-colors duration-300 lg:min-h-[555px] ${
+        isSuite
+          ? "border-brand-9 bg-brand-9 text-grey-2 hover:border-brand-7 hover:bg-brand-8"
+          : "border-grey-3 bg-white text-grey-7 hover:border-brand-3 hover:bg-brand-wash"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -195,7 +207,7 @@ function PriceCard({
           isSuite ? "text-white" : "text-grey-8"
         }`}
       >
-        {isFree ? "No charge" : naira(priceFor(rate, billing, users))}
+        {isFree ? "No charge" : <RollingNumber prefix="₦" value={priceFor(rate, billing, users)} />}
         {!isFree && (
           <span className={`font-sans text-b3 font-medium ${quiet}`}>
             {billing === "monthly" ? "/month" : "/year"}
@@ -220,9 +232,10 @@ function PriceCard({
       <TickList
         items={[`${usersLabel} included`, ...card.points]}
         tick={isSuite ? "text-brand-3" : undefined}
+        pop
         className={`mt-6 border-t pt-6 ${isSuite ? "border-brand-7" : "border-grey-2"}`}
       />
-    </li>
+    </RevealItem>
   );
 }
 
@@ -247,7 +260,7 @@ function UsersSlider({
       <div className="relative h-7 flex-1">
         <span className="absolute inset-x-0 top-2.5 h-2 rounded-full bg-grey-2" />
         <span
-          className="absolute top-2.5 left-0 h-2 rounded-full bg-brand-5"
+          className="absolute top-2.5 left-0 h-2 rounded-full bg-brand-5 transition-[width] duration-250 ease-out-soft"
           style={{ width: place(step) }}
         />
         {Array.from({ length: USER_STEPS - 1 }, (_, index) => index + 2).map((index) => (
@@ -271,7 +284,7 @@ function UsersSlider({
           className="peer absolute inset-0 z-10 h-7 w-full cursor-pointer opacity-0"
         />
         <span
-          className="pointer-events-none absolute top-0 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-brand-5 outline-offset-2 outline-brand-5 peer-focus-visible:outline-2"
+          className="pointer-events-none absolute top-0 grid size-7 -translate-x-1/2 transition-[left] duration-250 ease-out-soft place-items-center rounded-full bg-brand-5 outline-offset-2 outline-brand-5 peer-focus-visible:outline-2"
           style={{ left: place(step) }}
         >
           <span className="size-2.5 rounded-full bg-white" />

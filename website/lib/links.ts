@@ -7,6 +7,9 @@
  */
 export const LIVE_SITE = "https://taxgoglobal.com";
 
+/** The number in "How do I talk to a person?" (lib/faqs.ts). The chat shows it too. */
+export const PHONE = "+1\u00a0(800)\u00a0929-7218";
+
 const live = (path: string) => `${LIVE_SITE}/en-ng${path}`;
 const soon = "/coming-soon";
 
@@ -16,6 +19,9 @@ export const links = {
   pricing: "/pricing",
   features: "/features",
   how: "/how",
+  taxCoverage: "/tax-coverage",
+  help: "/help",
+  accountants: "/accountants",
 
   // Account
   register: live("/register"),
@@ -38,12 +44,7 @@ export const links = {
   crm: soon,
   suite: soon,
 
-  // Company and help
-  taxCoverage: soon,
-  help: soon,
-  helpAndSupport: soon,
-  updates: soon,
-  accountants: soon,
+  // Company
   contact: soon,
   about: soon,
   partners: soon,
@@ -51,8 +52,10 @@ export const links = {
   privacy: soon,
   legal: soon,
 
-  // One feature, another country or another language
+  // One feature, one guide, another country or another language
   feature: soon,
+  guide: soon,
+  helpTopic: soon,
   country: soon,
   language: soon,
 } as const;

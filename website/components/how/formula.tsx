@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { usePlayWhenSeen } from "@/lib/motion";
 
@@ -96,13 +97,17 @@ export function Formula() {
   return (
     <section className="pt-14 lg:py-20">
       <div className="wrap">
-        <div className="flex flex-col items-center text-center">
-          <Eyebrow className="h-10">The Tax GO formula</Eyebrow>
-          <h2 className="mt-1 font-display text-s2 font-medium text-grey-8 lg:mt-3 lg:text-h1">
+        <Reveal className="flex flex-col items-center text-center">
+          <RevealItem>
+            <Eyebrow className="h-10">The Tax GO formula</Eyebrow>
+          </RevealItem>
+          <RevealItem as="h2" className="mt-1 font-display text-s2 font-medium text-grey-8 lg:mt-3 lg:text-h1">
             Better answers, by design.
-          </h2>
-          <p className="mt-2 text-b3 lg:mt-3 lg:text-b2">Every good question has four parts.</p>
-        </div>
+          </RevealItem>
+          <RevealItem as="p" className="mt-2 text-b3 lg:mt-3 lg:text-b2">
+            Every good question has four parts.
+          </RevealItem>
+        </Reveal>
 
         <div
           ref={box}

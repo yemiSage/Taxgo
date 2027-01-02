@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal";
+import { RollingNumber } from "@/components/motion/rolling-number";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { plans, type Cell, type CompareRow } from "@/lib/pricing";
@@ -40,12 +42,12 @@ export function CompareTable({
   summary,
 }: Comparison & { summary: string }) {
   const renderRow = (row: CompareRow) => (
-    <tr key={row.label} className="h-14 border-b border-grey-2">
+    <tr key={row.label} className="group/row h-14 border-b border-grey-2 transition-colors duration-200 hover:bg-brand-wash">
       <th scope="row" className="pl-4 text-left text-b2 font-normal text-grey-8">
         {row.label}
       </th>
       {row.cells.map((cell, index) => (
-        <td key={plans[index].id} className={`text-center ${plans[index].id === "suite" ? "bg-brand-0" : ""}`}>
+        <td key={plans[index].id} className={`text-center transition-colors duration-200 ${plans[index].id === "suite" ? "bg-brand-0 group-hover/row:bg-brand-1/60" : ""}`}>
           <CellValue value={cell} />
         </td>
       ))}
@@ -53,7 +55,7 @@ export function CompareTable({
   );
 
   return (
-    <table className="hidden w-full table-fixed border-collapse lg:table">
+    <Reveal as="table" solo className="hidden w-full table-fixed border-collapse lg:table">
       <thead>
         <tr className="h-64">
           <td className="w-1/5 align-middle">
@@ -79,7 +81,7 @@ export function CompareTable({
                 className={`px-2 py-5 text-center align-top font-normal ${plan.id === "suite" ? "bg-brand-0" : ""}`}
               >
                 <span className="flex h-11 items-center justify-center gap-2 text-s1 font-semibold whitespace-nowrap text-grey-8 max-xl:text-s2">
-                  {price.amount}
+                  {price.value ? <RollingNumber prefix="₦" value={price.value} /> : price.amount}
                   {price.unit && <span className="pt-2 text-b3 font-medium text-grey-6">{price.unit}</span>}
                 </span>
                 <span className="block text-b3 font-medium text-grey-7">{price.note}</span>
@@ -109,6 +111,6 @@ export function CompareTable({
           {group.rows.map(renderRow)}
         </tbody>
       ))}
-    </table>
+    </Reveal>
   );
 }

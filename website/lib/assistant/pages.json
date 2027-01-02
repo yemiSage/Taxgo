@@ -1,0 +1,352 @@
+[
+  {
+    "id": "page-1",
+    "title": "Your books, done by asking.",
+    "text": "Tax GO is a suite of apps for invoicing, accounting, payroll, stock and more, all on the same books. Start with the one you need and add the rest as you grow. Tell Preston, the AI assistant, what happened; it prepares the entry and you confirm it.\n7 days to try the package you choose. No credit card needed.",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-2",
+    "title": "The Tax GO Suite",
+    "text": "One app for each job, all on the same books. Start with the one you need; add the others from the Marketplace when you grow, to the same company or as a separate one.",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-3",
+    "title": "The Tax GO Suite",
+    "text": "GO Invoicing: Send a professional invoice in a minute and get paid faster. Quotes, invoices, receipts and reminders carry your own logo, with no trial, no card and no end date.\nQuotes customers accept online\nPay now with Paystack or Stripe\nReminders before and after the due date\nRecurring invoices",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-4",
+    "title": "The Tax GO Suite",
+    "text": "TG Micro Accounting: Your money in, your money out and your bank, in one place. Record the day in plain words, and the AI assistant prepares each entry for you to confirm.\nQuick entry, no accounting terms\nUpload bank statements and receipts\nBank and cash reconciliation\nReports your accountant can use",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-5",
+    "title": "The Tax GO Suite",
+    "text": "TG Accounting: Books you can defend, from the first invoice to the year-end close. Sales, purchasing, stock and tax all post to one ledger.\nReal double-entry ledger\nSales, purchasing and supplier bills\nInventory and stock valuation\nTax rates for 193 countries",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-6",
+    "title": "The Tax GO Suite",
+    "text": "TG Finance: Know where your money is, in every account, every day. Book bank lines in a click and reconcile against your statements.\nLive bank feeds, where available\nBank reconciliation\nMultiple currencies and exchange rates\nBudgets against actual figures",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-7",
+    "title": "The Tax GO Suite",
+    "text": "TG Retail Xpress: Scan, sell and close the day with the cash counted. A till for supermarkets and shops, with the stock and purchasing behind it.\nBarcode scanning and scale labels\nShifts and cash control\nReturns, gift cards and loyalty\nStock updated with every sale",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-8",
+    "title": "The Tax GO Suite",
+    "text": "TG Distribution & Warehousing: From the order to the warehouse to the customer’s door. Run several warehouses and sell from the van, with a till if you need one.\nQuotes, orders and delivery notes\nStock across several warehouses\nVan sales and routes\nPurchasing and goods received\nTG Manufacturing: Plan what to make, make it, and know what it cost. Raw materials, production and finished goods stay in step.\nBills of materials\nProduction and work orders\nMaterial planning (MRP)\nEquipment maintenance",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-9",
+    "title": "The Tax GO Suite",
+    "text": "TG HR & Payroll: Hire, manage and pay your people, with the tax worked out. When you approve a payroll run, it posts straight into your books.\nEmployee records\nAttendance and leave\nPayroll runs and payslips\nStatutory deductions worked out",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-10",
+    "title": "The Tax GO Suite",
+    "text": "TG CRM: Turn more enquiries into customers and never miss a follow-up. See every lead, deal and WhatsApp chat in one place.\nLeads, deals and pipeline\nShared WhatsApp inbox\nActivities and reminders\nLead scoring and sales forecasts",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-11",
+    "title": "You ask. She understands. She analyses. She delivers.",
+    "text": "Tax GO is more than accounting software. She is your intelligent AI business assistant, built to understand your business, analyse your financial information, automate routine work and help you make better decisions.\nShe reads everything: All your business data, in one place.\nShe does the work: Books, bank and payroll, done for you.\nShe brings you the decisions: Flags the risks, so you make the call.\nSee more about how she works",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-12",
+    "title": "We are made for how you work",
+    "text": "Who are we made for?\nPick your size or your industry and start with one app. Every app runs on the same books, so you can add the rest later.\nFor freelancers: Send quotes, invoice clients and follow up on late payments.: Quotes customers accept online\nPay now with Paystack or Stripe\nReminders before and after the due date\nRecurring invoices\nShops and restaurants: Take orders, manage shifts and update stock with each sale.: Barcode scanning and scale labels\nCash tracking by shift\nTable orders sent to the kitchen\nStock updates with every sale",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-13",
+    "title": "We are made for how you work",
+    "text": "Distributors and manufacturers: Track stock from the factory floor to the customer’s door.: Stock across multiple warehouses\nVan sales and delivery routes\nQuotes, orders and delivery notes\nProduction planning with TG Manufacturing\nChurches and non-profits: Record donations and track how each fund is used.: Tithes, offerings and donations\nGiving statements for each donor\nDonations split across funds\nReports for your accountant",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-14",
+    "title": "Pick a package. Pay in your currency.",
+    "text": "One price for each company, with 5 users included. Start with the app you need and move up to the Tax GO Suite at any time.\nUp to 5 users per company\nUsers per company",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-15",
+    "title": "Pick a package. Pay in your currency.",
+    "text": "GO Invoicing: For freelancers and small sellers who need to get paid.\nNo charge\nNo trial, no card, no end date\n5 users included\nQuotes customers accept online\nInvoices, receipts and credit notes\nRecurring invoices and reminders\nPay now with Paystack or Stripe\nAn account page per customer\nSales and receivables reports",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-16",
+    "title": "Pick a package. Pay in your currency.",
+    "text": "TG Accounting: The full books: sales, purchasing, stock, bank and tax.\n₦8,333/month\nor 83,333 a year, saving 17%\n5 users included\nGeneral ledger, tax and compliance\nSales, purchasing and inventory\nBanking, loans and budgets\nBank reconciliations\nReports, statements and analytics",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-17",
+    "title": "Pick a package. Pay in your currency.",
+    "text": "Tax GO Suite: Every app\nOne system for the whole business, with every app included.\n₦50,000/month\nor 500,000 a year, saving 17%\n5 users included\nEvery module group\nAccounting, finance and tax\nSales, purchasing and inventory\nHR, payroll and CRM\nPOS, manufacturing and projects\nFull audit trail and analytics\nJust need one job done? Each app is\n₦83,333/year\nTG HR & Payroll\nTG Retail Xpress\nTG CRM\nTG Finance\nTG Manufacturing\nTG Distribution & Warehousing\nNo credit card needed to start. Each extra 5 users adds 25% to the price.",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-18",
+    "title": "Stop running the back office. Tell Tax GO.",
+    "text": "From invoices and bills to payroll and stock, hand over the work your team shouldn’t be doing by hand.",
+    "page": "Home",
+    "href": "/"
+  },
+  {
+    "id": "page-19",
+    "title": "Pick a package. Pay in your currency.",
+    "text": "Pick a package and your country, and see exactly what Tax GO costs there, per company, with users included, billed monthly or annually. 84 countries, priced locally.\nNigeria (NGN)",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-20",
+    "title": "Need just one app?",
+    "text": "Choose a specialist app for your team. Tax GO Suite includes all six.",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-21",
+    "title": "Need just one app?",
+    "text": "TG HR & Payroll: Manage leave, run payroll and issue payslips.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nEmployee records, leave and attendance\nSalary structures and payroll runs\nPayslips, claims and statutory payments\nPayroll entries in the general ledger",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-22",
+    "title": "Need just one app?",
+    "text": "TG Distribution & Warehousing: Track orders, warehouse transfers, stock counts and van sales.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nQuotes, orders, invoices and delivery notes\nPurchases and goods received\nStock counts and warehouse transfers\nVan sales and stock valuation reports",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-23",
+    "title": "Need just one app?",
+    "text": "TG Retail Xpress: Scan products, manage shifts and handle returns at the till.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nBarcode scanning and quick keys\nShifts, returns and gift cards\nStock and purchasing for your shop\nDaily sales and cashier reports",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-24",
+    "title": "Need just one app?",
+    "text": "TG CRM: Track leads, send proposals and manage your WhatsApp inbox.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nLeads, opportunities and sales pipeline\nActivities, quotes and proposals\nCampaigns, segments and web forms\nLead scoring, forecasts and WhatsApp",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-25",
+    "title": "Need just one app?",
+    "text": "TG Manufacturing: Plan materials, schedule work orders and track production.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nBills of materials and production orders\nWork centres and job scheduling\nMaintenance and material planning\nRaw materials and finished goods",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-26",
+    "title": "Need just one app?",
+    "text": "TG Finance: Connect bank feeds, reconcile transactions and set budgets.: ₦83,333 per year\nPer company, including 5 users\nWhat’s included\nBank accounts, cheques and transfers\nLive feeds and bank rules\nStatement reconciliation\nCurrencies, exchange rates and budgets",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-27",
+    "title": "TG Micro Accounting Plus",
+    "text": "Manage up to 5 companies you own with one subscription and one sign-in.\n₦50,000 / year",
+    "page": "Pricing",
+    "href": "/pricing"
+  },
+  {
+    "id": "page-28",
+    "title": "Everything it does, one page each.",
+    "text": "32 features across accounting, selling, stock, people and the AI assistant. Open any of them to see what it does, a day in its life and which packages include it.",
+    "page": "Features",
+    "href": "/features"
+  },
+  {
+    "id": "page-29",
+    "title": "You ask. She understands. She analyses. She delivers.",
+    "text": "Tax GO is more than accounting software. She is your intelligent AI business assistant, built to understand your business, analyze your financial information, automate routine work and help you make better decisions.",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-30",
+    "title": "How it works",
+    "text": "The quality of your answer depends on the quality of your question. Just like speaking to a professional accountant or CFO, the more specific and detailed your question, the more relevant, accurate and useful her response can be. Tax GO uses the information in your business system, together with the instructions you give her, to deliver meaningful insight.",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-31",
+    "title": "How she works",
+    "text": "From your records to your next decision, all in just three steps.\nShe reads everything: Invoices, receipts, bank feeds, emails, stock counts and sales: all your business data in one place.\nAccurate, up-to-date books\nTax and regulatory compliance\nShe does the work: Posts entries, reconciles bank and receivables, runs payroll, reorders stock and keeps a true double-entry ledger.\nLess manual work, fewer errors\nFaster month-end and reporting\nShe brings you the decisions: Flags unusual items, cash risks and key opportunities, so you can make the right call, faster.\nClear cash flow and early warnings\nMore time to focus on growth",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-32",
+    "title": "Five ways to get a better answer.",
+    "text": "How to talk to her\nSay it in plain English. The highlighted words are the details that get you a better answer.",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-33",
+    "title": "Five ways to get a better answer.",
+    "text": "Ask the right questions: You don’t need accounting knowledge or technical language. Simply speak to Tax GO in everyday English.\nInstead of “How is my business doing?”\n“Compare my sales, operating expenses and net profit for the last three months. Identify areas where costs have increased and recommend ways to improve profitability.”\nA detailed financial analysis that identifies trends and highlights opportunities to improve.",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-34",
+    "title": "Five ways to get a better answer.",
+    "text": "Give Tax GO context: She understands your business records, but a little context helps her see what you are trying to achieve.\nInstead of “Can I afford to hire another employee?”\n“Based on my current cash balance, average monthly revenue, operating expenses and outstanding receivables, can my business afford to hire two additional employees at $4,000 each per month over the next six months?”\nCash, next six monthsToday’s teamWith two hires",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-35",
+    "title": "Five ways to get a better answer.",
+    "text": "Ask her to perform tasks: Tax GO doesn’t just provide information. She can carry out business processes, and you approve the result.\n“Review all unpaid customer invoices older than 30 days, identify the five largest outstanding balances, prepare polite payment reminders, and show me the messages for approval before sending.”\n5 reminders ready\nNothing is sent until you approve",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-36",
+    "title": "Five ways to get a better answer.",
+    "text": "Use her as your Virtual CFO: Instead of waiting until month-end, ask her to analyse your financial position whenever you need insight.\n“Act as my Virtual CFO. Review the last six months of financial performance, compare actual results against budget, identify unnecessary expenditure, forecast cash flow for the next 90 days, and recommend three practical ways to improve profitability.”\nActual against budgetBudget",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-37",
+    "title": "Five ways to get a better answer.",
+    "text": "Ask follow-up questions: Your conversation doesn’t have to end with the first answer. Each follow-up helps her refine the analysis.\n“Why did our expenses increase?”\n“Which department contributed most to the increase?”\n“What happens if we reduce those expenses by 15%?”\n“How would that affect our cash flow over the next six months?”\n“Prepare a management report showing your findings.”",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-38",
+    "title": "Better answers, by design.",
+    "text": "The Tax GO formula\nEvery good question has four parts.\nGive me a full analysis of last quarter’s sales and recommend what to improve.\nAlways check important figures against your own records.",
+    "page": "How it works",
+    "href": "/how"
+  },
+  {
+    "id": "page-39",
+    "title": "Local rules, built in. Wherever you trade.",
+    "text": "Tax GO covers the VAT, GST and sales tax rules of 100+ countries across 5 continents, so invoices, returns and reports are right for every market you sell in. Below are the standard rates for the major markets.",
+    "page": "Tax coverage",
+    "href": "/tax-coverage"
+  },
+  {
+    "id": "page-40",
+    "title": "In the US, the state sets the rate.",
+    "text": "There is no national sales tax. Tap a state to see its rates.See the average with local taxes, or the state’s own rate.\nNone\nUnder 6%\n6%\n7%\n8%\n9% and up\nTexas\n8.20%\nWith local taxes\n6.25%\nState only\nRates as of January 1, 2026. Averages are not the rate for a single invoice. Alaska’s tax is local only. California’s 7.25% includes a county share. Hawaii charges a general excise tax and New Mexico a gross receipts tax.\nOfficial source: Streamlined Sales Tax Governing Board.",
+    "page": "Tax coverage",
+    "href": "/tax-coverage#united-states-map"
+  },
+  {
+    "id": "page-41",
+    "title": "The right rate for every sale.",
+    "text": "Tax GO never uses the state average.\nAddress: State, county, city and district rates for your customer.\nProduct: Food, clothing and software each follow their own rules.\nNew states: See when your sales mean you have to register in another state.\nReturns: Reports for each state’s return, with its filing schedule.\nSale in Houston, Texas: Texas\n6.25%\nCity of Houston\n1%\nMetro transit\nRate\n8.25%\nTax on $1,000\n$82.50",
+    "page": "Tax coverage",
+    "href": "/tax-coverage"
+  },
+  {
+    "id": "page-42",
+    "title": "Technology from Tax GO.: Professional services from your accountant.",
+    "text": "Keep your own accountant, or request an introduction to an independent accounting partner. Tax GO provides the technology and training; your accountant provides the professional services.\nAccounting partners are independent firms, not part of Taxgoglobal Corporation.",
+    "page": "Accountants",
+    "href": "/accountants"
+  },
+  {
+    "id": "page-43",
+    "title": "Bring your accountant, or meet one",
+    "text": "Two ways to work\nKeep your own accountant: Give them access to your records. They only see what you authorise.\nMeet a partner near you: Ask for an introduction to an independent accounting partner. Availability depends on your country.",
+    "page": "Accountants",
+    "href": "/accountants#two-ways"
+  },
+  {
+    "id": "page-44",
+    "title": "What your accountant can help with",
+    "text": "Your accountant, working directly in your books: They see the same up-to-date records you do, helping you keep accurate figures and understand how the business is doing.\nCorrections\nReconciliations\nMonthly and annual statements\nPayables and receivables\nMonth-end and year-end close\nAnswers to your questions\nFractional CFO",
+    "page": "Accountants",
+    "href": "/accountants#specialists"
+  },
+  {
+    "id": "page-45",
+    "title": "What your accountant can help with",
+    "text": "Strategic financial leadership from a CFO you engage: Plan, manage risk and decide on live figures rather than old spreadsheets.\nStrategy and planning\nBudgets and variance\nCash-flow forecasts\nProfitability reviews\nExpansion models\nInvestor presentations\nBoard reporting\nTax and compliance specialist",
+    "page": "Accountants",
+    "href": "/accountants#specialists"
+  },
+  {
+    "id": "page-46",
+    "title": "What your accountant can help with",
+    "text": "Payroll checked by someone who knows the local rules: Less payroll administration, and greater confidence in every salary calculation.\nCalculations checked\nPayslips and summaries\nStatutory deductions\nYear-end reporting\nBenefits and adjustments\nPayroll enquiries\nAudit and assurance support",
+    "page": "Accountants",
+    "href": "/accountants#specialists"
+  },
+  {
+    "id": "page-47",
+    "title": "What your accountant can help with",
+    "text": "Ready when auditors ask for your records: For auditors, regulators, lenders or investors. Independent audit opinions, where required, are issued by authorised professionals.\nAudit preparation\nStatement reconciliations\nReplies to auditors\nDocument review\nInternal controls\nExternal auditors\nSetup, migration and training",
+    "page": "Accountants",
+    "href": "/accountants#specialists"
+  },
+  {
+    "id": "page-48",
+    "title": "What your accountant can help with",
+    "text": "Move to Tax GO with help from the beginning: A smoother transition, with less disruption to your business.\nQuickBooks, Sage, Zoho or spreadsheets\nChart of accounts\nOpening balances\nCustomers, suppliers and stock\nCountry tax setup\nStaff training",
+    "page": "Accountants",
+    "href": "/accountants#specialists"
+  },
+  {
+    "id": "page-49",
+    "title": "Tax GO and your accountant, in four steps",
+    "text": "How it fits together\nAsk Tax GO: Describe your problem or request in everyday language.\nShe prepares the work: Your records organised, with anything outstanding marked for review.\nYour accountant steps in: Your own, or a partner you chose, applies professional judgement.\nYou review and approve: You keep control of every important financial decision.",
+    "page": "Accountants",
+    "href": "/accountants#four-steps"
+  },
+  {
+    "id": "page-50",
+    "title": "Tax GO provides the technology. Your accountant provides the service.",
+    "text": "Give your accountant access to your records, or ask us to introduce you to an independent accounting partner near you.",
+    "page": "Accountants",
+    "href": "/accountants"
+  }
+]

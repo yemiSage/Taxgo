@@ -1,10 +1,11 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { Texture } from "@/components/ui/texture";
-import { usePinnedRows } from "@/lib/motion";
+import { DESKTOP_MOTION, usePinnedRows, usePlayWhenSeen } from "@/lib/motion";
 import { Marked } from "./marked";
 import { BudgetChart, CashChart, FollowUps, RemindersReady } from "./tip-answers";
 
@@ -74,7 +75,7 @@ const tips: Tip[] = [
 /**
  * Five tips. The example sits beside the list on a computer and under the open
  * tip on a phone. On a tall desktop window the section is pinned, and scrolling
- * moves from one tip to the next.
+ * moves from one tip to the next. Each answer then plays once.
  */
 export function Tips() {
   const id = useId();
@@ -82,6 +83,7 @@ export function Tips() {
   const { track, pinned, goTo } = usePinnedRows(tips.length, (row) => {
     if (row !== current) setTip({ current: row, open: true });
   });
+  const play = usePlayWhenSeen(pinned, 0, DESKTOP_MOTION);
 
   const choose = (index: number) => {
     setTip({ current: index, open: index === current ? !open : true });
@@ -95,13 +97,17 @@ export function Tips() {
           ref={pinned}
           className="wrap lg:flex lg:flex-col lg:tall:sticky lg:tall:top-(--tips-top) lg:tall:h-(--tips-h)"
         >
-          <Eyebrow className="h-10">How to talk to her</Eyebrow>
-          <h2 className="mt-1 font-display text-s2 font-medium text-grey-8 lg:mt-2 lg:text-h1">
-            Five ways to get a better answer.
-          </h2>
-          <p className="mt-2 text-b3 lg:text-b2">
-            Say it in plain English. The highlighted words are the details that get you a better answer.
-          </p>
+          <Reveal>
+            <RevealItem>
+              <Eyebrow className="h-10">How to talk to her</Eyebrow>
+            </RevealItem>
+            <RevealItem as="h2" className="mt-1 font-display text-s2 font-medium text-grey-8 lg:mt-2 lg:text-h1">
+              Five ways to get a better answer.
+            </RevealItem>
+            <RevealItem as="p" className="mt-2 text-b3 lg:text-b2">
+              Say it in plain English. The highlighted words are the details that get you a better answer.
+            </RevealItem>
+          </Reveal>
 
           <div className="relative mt-4 lg:mt-8 lg:flex lg:min-h-155.5 lg:flex-1 lg:flex-col lg:justify-center lg:tall:min-h-0">
             {tips.map((tip, index) => {
@@ -141,6 +147,7 @@ export function Tips() {
                       </div>
                     </div>
                     <div
+                      data-scene={isCurrent ? play : undefined}
                       className={`relative isolate mb-6 items-center justify-center overflow-hidden rounded-[20px] px-4 py-8 sm:px-14 lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:flex lg:w-[calc((100%-4rem)*0.591)] lg:px-8 lg:transition-[opacity,visibility] xl:px-14 ${
                         isOpen ? "flex" : "max-lg:hidden"
                       } ${
